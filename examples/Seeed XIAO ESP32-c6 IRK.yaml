@@ -1,10 +1,10 @@
 # Seeed XIAO ESP32-C6 hardware add-on for IRK capture: Wi-Fi 6 (2.4GHz) support, status LED,
-# external antenna control (FM8625H RF switch), and Wi-Fi channel diagnostics.
+# and external antenna control (FM8625H RF switch).
 # Intended to be added as a `packages:` entry alongside the generic irk-capture package
 # (https://github.com/DerekSeaman/irk-capture) on top of an ESPHome Device Builder-generated
 # device YAML. Everything the irk-capture package or the device YAML already provides
 # (logger level/baud_rate, api, wifi credentials/power/roaming/disconnect-tracking, mdns,
-# BLE/IRK capture, MAC/SSID/RSSI diagnostics, restart button, globals, sntp time) is
+# BLE/IRK capture, MAC/SSID/RSSI/channel diagnostics, restart button, globals, sntp time) is
 # intentionally left out here to avoid duplicating/conflicting with those.
 #
 
@@ -19,8 +19,6 @@ esp32:
             CONFIG_ESP_WIFI_11AX_SUPPORT: "y"
 
 esphome:
-    includes:
-        - <esp_wifi.h>
     on_boot:
         - priority: -10
           then:
@@ -34,9 +32,6 @@ logger:
 wifi:
     enable_btm: true  # 802.11v BSS Transition Management (AP-coordinated roaming)
     enable_rrm: true  # 802.11k Radio Resource Management (neighbor-assisted scanning)
-    on_connect:
-        then:
-            - component.update: wifi_channel_sensor
 
 # Status LED on Seeed XIAO ESP32-C6 (GPIO15, yellow USER LED)
 status_led:
@@ -65,17 +60,3 @@ switch:
       turn_off_action:
           - output.turn_off: rf_switch_enable    # LOW -> RF switch power ON
           - output.turn_off: rf_antenna_select   # LOW -> internal antenna (PCB/RF1)
-
-sensor:
-    - platform: template
-      name: "Wi-Fi Channel"
-      id: wifi_channel_sensor
-      entity_category: diagnostic
-      accuracy_decimals: 0
-      update_interval: 60s
-      lambda: |-
-          wifi_ap_record_t ap_info;
-          if (esp_wifi_sta_get_ap_info(&ap_info) == ESP_OK) {
-            return (float) ap_info.primary;
-          }
-          return NAN;
