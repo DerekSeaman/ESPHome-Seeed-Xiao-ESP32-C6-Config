@@ -1,6 +1,6 @@
 # Seeed Studio XIAO ESP32‑C6 ESPHome Device Builder Package
 
-This repository contains a reusable **ESPHome Device Builder package** for the Seeed Studio XIAO ESP32‑C6 (esp32c6) boards. Several configurations are provided for you to choose from. Each configuration is covered below. These are designed to work with ESPHome Device Builder 2026.7 and later.
+This repository contains a reusable **ESPHome Device Builder package** for the Seeed Studio XIAO ESP32‑C6 (esp32c6) boards. Several configurations are provided for you to choose from. Each configuration is covered below. The base and proxy configurations require ESPHome 2026.12.0 or newer.
 
 Quick overview
 
@@ -20,7 +20,7 @@ Quick overview
 
 ## Using with ESPHome Device Builder
 
-This is an **ESPHome Device Builder package** designed to work seamlessly with the ESPHome Device Builder tool in Home Assistant. This has been tested with ESPHome Device Builder 2026.7.4. Follow these steps to create a new device with the custom Seeed Studio XIAO ESP32-C6 configuration:
+This is an **ESPHome Device Builder package** designed to work seamlessly with the ESPHome Device Builder tool in Home Assistant. All configurations have been build-tested with ESPHome 2026.12.1. If you use Home Assistant, update it to 2026.9.0 or newer before you install firmware built with ESPHome 2026.12; an older version removes and recreates all of the device's entities. Follow these steps to create a new device with the custom Seeed Studio XIAO ESP32-C6 configuration:
 
 1. Install the **ESPHome Device Builder** add-on from the Home Assistant Add-on Store
 2. Go into the **ESPHome Device Builder** and in the upper right click on **+ Create device**

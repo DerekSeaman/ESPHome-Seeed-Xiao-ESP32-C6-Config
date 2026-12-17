@@ -17,8 +17,6 @@ esp32:
             CONFIG_ESP_WIFI_11AX_SUPPORT: "y"
 
 esphome:
-    includes:
-        - <esp_wifi.h>
     on_boot:
         - priority: -10
           then:
@@ -44,9 +42,6 @@ wifi:
     enable_rrm: true  # 802.11k Radio Resource Management (neighbor-assisted scanning)
     ap:
         ap_timeout: 120s
-    on_connect:
-        then:
-            - component.update: wifi_channel_sensor
     on_disconnect:
         then:
             - lambda: |-
@@ -111,18 +106,11 @@ sensor:
       lambda: |-
           return id(_wifi_disconnects_since_boot);
 
-    - platform: template
-      name: "Wi-Fi Channel"
-      id: wifi_channel_sensor
-      entity_category: diagnostic
-      accuracy_decimals: 0
-      update_interval: 60s
-      lambda: |-
-          wifi_ap_record_t ap_info;
-          if (esp_wifi_sta_get_ap_info(&ap_info) == ESP_OK) {
-            return (float) ap_info.primary;
-          }
-          return NAN;
+    - platform: wifi_info
+      channel:
+          name: "Wi-Fi Channel"
+          id: wifi_channel_sensor
+          entity_category: diagnostic
 
 text_sensor:
     - platform: wifi_info
