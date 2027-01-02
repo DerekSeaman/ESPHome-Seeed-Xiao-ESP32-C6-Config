@@ -1,4 +1,15 @@
-# v1.6 Release Notes
+# v1.6.1 Release Notes
+
+This release only updates the documentation and removes one example file. The device configurations are the same as in v1.6, so you don't need to rebuild.
+
+## What changed
+
+- **Copy/paste `packages:` section:** the README now includes the YAML to paste into your device configuration. It replaces `examples/Seeed XIAO ESP32-c6 remote.yaml`, which has been removed.
+- **OTA encryption:** a new setup step covers adding `encryption:` under `ota:`, which replaces the `password:` line. If your device is already running ESPHome, read [Enabling Encryption on an Existing Device](https://esphome.io/components/ota/esphome/#enabling-encryption-on-an-existing-device) first.
+- **Adding the device to Home Assistant:** a new final setup step covers this.
+- **New screenshots:** the example configuration now shows `ref: main` and OTA encryption, and the device page is up to date.
+
+The v1.6 notes below still apply if you are upgrading from v1.5 or older.
 
 ## Built-in Wi-Fi Channel sensor
 
